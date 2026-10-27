@@ -1,41 +1,45 @@
-# Contributing to Nora
+# Contributing
 
-Thank you for your interest in contributing to Nora Framework, an independent PHP framework project developed in Morocco by Morave Technologies. Contributions from Moroccan and international developers are welcome.
+Nora aims to be a Moroccan-origin open-source project that welcomes contributions from developers in Morocco and worldwide.
 
-## Before starting
+## Before contributing
 
-1. Read the repository's `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, and relevant architecture documents.
-2. Search existing issues and pull requests to avoid duplicate work.
-3. For substantial changes, open an issue or discussion to explain the problem and proposed approach.
-4. For security vulnerabilities, follow the private reporting instructions in the official repository rather than publishing exploit details publicly.
+- Read the repository `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
+- Search existing issues before opening a new one.
+- For substantial design changes, open an issue first to discuss the approach.
+- Do not submit secrets, private data, or third-party code without appropriate rights.
+- Confirm the repository's selected license and contribution terms before contributing.
 
-## Development expectations
+## Good first contributions
 
-- Preserve the project's existing architecture unless a change is justified.
-- Keep changes focused and avoid unrelated rewrites.
-- Follow the code style and static-analysis configuration in the repository.
-- Use explicit interfaces and testable component boundaries.
-- Do not introduce dependencies without a clear reason.
-- Do not commit API keys, credentials, production data, or other secrets.
-- Update tests, documentation, and architecture diagrams when behavior changes.
-- Be accurate about test results and known limitations.
+- Improve documentation and examples.
+- Add tests for verified bugs.
+- Improve error messages.
+- Reproduce issues with minimal test cases.
+- Review roadmap proposals for the reactive UI engine.
 
-## Pull requests
+## Reactive engine contributions
 
-A useful pull request should include:
+When proposing reactive functionality, include:
+- The developer problem it solves.
+- Example desired API and behavior.
+- State and lifecycle implications.
+- Security boundaries.
+- Browser compatibility and accessibility considerations.
+- Expected unit, integration, and browser tests.
+- Performance impact.
 
-- A clear explanation of the problem and solution.
-- Relevant tests or a reason tests cannot be added.
-- Quality-check results.
-- Documentation updates for public behavior.
-- Notes about breaking changes, security implications, and migration requirements.
+Avoid adding isolated features that create a second runtime model or force developers to manage UI islands manually.
 
-Keep pull requests small enough to review. Maintainers may request revisions or additional tests before merging.
+## Pull request expectations
 
-## Discussions and community
+- Keep changes focused.
+- Add or update tests.
+- Run the relevant quality commands.
+- Update docs and implementation status.
+- Describe breaking changes and security implications.
+- Do not label a feature complete if it is only a stub or design proposal.
 
-Be respectful and constructive. Explain technical disagreements using evidence and trade-offs. Do not assume that any single language or location defines who can contribute; Nora's roots are in Morocco, and its intended community is international.
+## Governance and licensing
 
-## License and contributions
-
-The project license has not yet been finalized in the latest report. Before contributing, check the official repository's `LICENSE` and contribution terms. Do not assume an unlicensed repository permits unrestricted reuse.
+The maintainer should ensure that contribution terms, project license, and code of conduct are published and consistent before encouraging broad external contributions.
