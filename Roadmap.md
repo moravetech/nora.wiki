@@ -1,57 +1,82 @@
 # Roadmap
 
-Nora is under active development. This roadmap separates the current reported baseline from items that still need verification or implementation. It is not a promise of release dates.
+This roadmap distinguishes the existing foundation from the intended product. Feature labels must be updated only when code and tests support the change.
 
-## Current foundation
+## Milestone 1 — Reliable PHP foundation
 
-The latest implementation report says the repository includes:
-
-- Composer and PSR-4 setup.
-- Application bootstrap and HTTP request/response abstractions.
+**Reported as implemented; continue verification**
+- Composer setup and PSR-4.
+- HTTP request/response abstractions.
 - Routing and middleware.
-- Dependency injection with transient/singleton bindings, constructor injection, and circular-dependency detection.
-- Configuration and environment components.
-- PDO access, query builder, and migration runner.
-- Validation and template rendering.
-- Password hashing, session management, authentication and authorization building blocks, and CSRF components.
-- CLI tooling and project scaffolding.
-- Architecture and security documentation, tests, and a CI workflow definition.
+- Dependency injection container.
+- Configuration and environment loading.
+- Database-related components and migration runner.
+- Validation, template rendering, session/security primitives.
+- CLI project scaffolding and development server.
+- Unit tests and local smoke testing.
 
-The report records 61 passing tests and 190 assertions. One MySQL integration test was skipped because the test DSN was not configured.
+**Still requires verification or completion**
+- Live MySQL/MariaDB integration.
+- Hosted CI execution.
+- Production deployment validation.
+- Final licensing and repository security settings.
 
-## Priority 1 — Verify the foundation
+## Milestone 2 — Reactive UI specification
 
-- Run MySQL/MariaDB integration tests against a dedicated test database.
-- Verify transactions, migrations, rollback behavior, and failure handling.
-- Verify the real hosted CI workflow.
-- Review HTTP lifecycle, middleware ordering, and exception handling.
-- Review authentication, session, authorization, and CSRF behavior.
-- Confirm supported PHP versions and required extensions.
+**Design and validate**
+- Public PHP component model.
+- State ownership and lifecycle.
+- Server-side initial rendering.
+- Explicit action registry.
+- Event request/response protocol.
+- Local-vs-server interaction model.
+- DOM update and reconciliation strategy.
+- Security threat model for reactive actions.
 
-## Priority 2 — Production readiness
+## Milestone 3 — First reactive vertical slice
 
-- Complete security review and regression coverage.
-- Validate Apache/Nginx deployment instructions in a representative environment.
-- Document environment configuration, secret handling, logging, backup, and rollback procedures.
-- Establish compatibility and backward-compatibility policies.
-- Measure performance with reproducible benchmarks before making performance claims.
+**First major product proof**
+- Render a PHP component to HTML.
+- Load Nora's runtime automatically.
+- Bind a UI event declaratively.
+- Execute an allowlisted PHP action securely.
+- Update the relevant DOM without a full page reload.
+- Preserve focus and form state.
+- Verify with browser end-to-end tests.
 
-## Priority 3 — Open-source project readiness
+## Milestone 4 — Core component experience
 
-- Confirm the official public repository URL.
-- Select and approve an open-source license before public release.
-- Keep contribution guidelines, code of conduct, vulnerability reporting, issue templates, and pull request templates aligned with project practices.
-- Publish a changelog and a clear versioning policy.
-- Build English documentation first, with a roadmap for French and Arabic translations.
+- Nested reusable components.
+- Props, local state, computed values, and lifecycle hooks.
+- Reactive forms and validation feedback.
+- Loading, error, and connection states.
+- Lists, stable keys, and targeted updates.
+- Shared state coordination.
+- Navigation and history behavior where justified.
 
-## Priority 4 — Optional AI Agent integration
+## Milestone 5 — Developer experience
 
-- Define stable agent and provider contracts.
-- Implement explicit tool registration and schema validation.
-- Enforce permissions, rate limits, timeouts, and audit logging.
-- Implement conversation storage with ownership and retention controls.
-- Add deterministic tests and, when authorized credentials are available, live provider tests.
+- Component generators.
+- Debugging tools and readable errors.
+- Documentation and tutorials.
+- Browser support matrix.
+- Stable public API and compatibility policy.
 
-## Release principles
+## Milestone 6 — Release readiness
 
-A feature is not complete simply because its files exist. Mark work as implemented, tested, partially implemented, blocked, or planned. Do not announce production readiness until critical integration, security, and deployment checks have been completed and documented.
+- Live integration testing.
+- CI passing on supported PHP versions.
+- Security review.
+- Performance benchmarks.
+- Production deployment guidance.
+- License selection and publication.
+- Release notes and semantic versioning.
+
+## Optional future directions
+
+- Realtime collaboration and persistent connections.
+- Background jobs and streaming UI.
+- Optional AI Agent integrations.
+- Additional database adapters.
+
+Do not prioritize advanced features over proving the core reactive experience.
