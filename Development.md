@@ -1,56 +1,34 @@
-# Development and Testing
+# Development
 
-This page documents the current reported verification workflow. Always check the repository's scripts and CI configuration for the exact commands supported by your checkout.
+## Local environment
 
-## Quality checks
+Nora is developed in PHP and uses Composer for dependencies. Verify supported PHP versions from the current `composer.json` and CI configuration rather than assuming every PHP release is supported.
 
-```bash
+## Common commands
+
+```powershell
+composer install
 composer validate --strict
 composer test -- --display-warnings
 composer audit
+php .\bin\nora --help
 ```
 
-The reported implementation also underwent PHP syntax checks across 50 files. Use the exact syntax-check command documented by the repository if you need to repeat that check.
+## Create and smoke-test an application
 
-## Latest reported results
+Run project generation from a separate temporary directory to avoid overwriting the framework repository. Follow the current CLI help text for actual command usage.
 
-According to the project's latest report:
+Check both HTTP status and response body when exercising the generated app.
 
-- 61 tests and 190 assertions passed.
-- 50 PHP files passed syntax checks.
-- `composer validate --strict` passed.
-- `composer audit` reported no known advisories.
-- A generated application returned HTTP `200` with `Hello from Nora`.
-- One MySQL integration test was skipped because `NORA_TEST_DSN` was not configured.
+## Code changes
 
-These are point-in-time results from the report, not a guarantee that all future commits pass.
+- Keep changes focused and testable.
+- Follow the repository's coding style.
+- Add tests for changed behavior.
+- Update documentation when public APIs change.
+- Do not add undocumented dependencies.
+- Keep the implementation status accurate.
 
-## Testing principles
+## Reactive UI development
 
-- Test observable behavior, not only class existence.
-- Cover normal flows, edge cases, failures, and security boundaries.
-- Preserve existing tests when refactoring.
-- Use deterministic doubles for external services where practical.
-- Run integration tests against real supported infrastructure when available.
-- Distinguish passed, failed, skipped, and blocked tests in all reports.
-- Never claim a test passed if it was not actually executed.
-
-## Database integration
-
-Use a dedicated test database configured through the project's documented `NORA_TEST_DSN` setting. Do not point integration tests at production data. A skipped integration test should be reported as unverified, not passed.
-
-## CI
-
-A CI workflow file exists in the repository, but hosted CI execution was not confirmed in the latest report. Check the workflow configuration and latest GitHub Actions run before claiming that hosted CI is green.
-
-## Pull request checklist
-
-Before submitting a pull request:
-
-- Explain the problem and intended change.
-- Add or update tests.
-- Run relevant quality checks.
-- Update documentation and diagrams where needed.
-- Note breaking changes and migration needs.
-- Avoid committing secrets, generated artifacts, or unrelated formatting changes.
-- Report commands and outcomes accurately.
+Changes to the future reactive engine should include server-side tests and browser-level tests. At minimum, verify that a declared interaction triggers only an allowed action, authorization is checked, the update is applied without a full page reload when intended, and browser state such as focus is preserved where relevant.
