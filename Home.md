@@ -1,77 +1,67 @@
 # Nora Framework
 
-**An independent, open-source PHP framework built in Morocco by Morave Technologies.**
+**A PHP-first reactive full-stack framework — built in Morocco by Morave Technologies.**
 
-Nora aims to give developers a clear, modular foundation for building web applications and HTTP APIs, with an architecture that can grow over time. The project is being developed in Morocco and welcomes thoughtful contributions from developers around the world.
+Nora's vision is to make building interactive web applications feel natural to PHP developers. The long-term goal is a declarative, component-based experience with a framework-managed browser runtime, so developers do not have to manually assemble JavaScript applications or manage UI islands.
 
-> **Project status: Early development.** Nora has a working foundation and automated tests, but it is not yet represented as production-ready. Some integration, deployment, and AI capabilities remain unverified or planned.
+> **Project status:** Nora has a working PHP foundation and a passing local test suite as reported by the maintainer. The full reactive UI runtime is a product direction under development, not a completed feature. See [Implementation Status](Implementation-Status) and the [Roadmap](Roadmap).
 
-## What is Nora?
+## The idea
 
-Nora is an independent PHP framework project focused on explicit architecture, maintainable code, security-conscious defaults, practical developer tooling, and extensibility. It is intended to remain useful for ordinary PHP applications while offering an optional path toward AI-powered applications and agents.
+With Nora, developers should eventually be able to:
 
-Nora is not a Laravel or Symfony wrapper. Its implementation and public APIs are developed for Nora, while established PHP standards and compatible libraries may be used where they make engineering sense.
+- Build pages and reusable UI components primarily with PHP and Nora templates.
+- Keep server-side business logic in PHP.
+- Add interactivity through declarative events and state.
+- Let Nora manage the browser runtime, state synchronization, and targeted DOM updates.
+- Avoid manually configuring separate UI islands for ordinary interactions.
+- Use server-side rendering for initial page loads and progressive enhancement.
 
-## Current capabilities
+Nora is not intended to be a wrapper around Laravel, Symfony, React, or another framework. Its architecture and public APIs are being developed independently, while established PHP standards and suitable open-source libraries may be used where appropriate.
 
-The current implementation report describes the following components:
+## Documentation
 
-- **Application foundation:** application bootstrap and lifecycle handling.
-- **HTTP:** request and response abstractions, route dispatch, and middleware pipeline.
-- **Dependency injection:** transient and singleton bindings, constructor injection, and circular-dependency detection.
-- **Configuration:** configuration and environment-loading components.
-- **Database:** PDO connection support, a query builder, and migration runner; real MySQL/MariaDB integration still requires verification in a configured test environment.
-- **Validation and presentation:** validation components and template rendering.
-- **Security building blocks:** password hashing, session handling, authentication interfaces, authorization gates, CSRF token management, and CSRF middleware.
-- **CLI:** a project command-line tool and application scaffolding.
-- **Engineering documents:** architecture specifications, security guidance, tests, and a CI workflow definition.
+- [Getting Started](Getting-Started)
+- [Reactive UI Vision](Reactive-UI)
+- [Architecture](Architecture)
+- [Security](Security)
+- [Testing](Testing)
+- [Roadmap](Roadmap)
+- [API Reference](API-Reference)
+- [AI Agent Integration](AI-Agent-Integration)
+- [Contributing](Contributing)
+- [Implementation Status](Implementation-Status)
 
-These are implementation-level capabilities, not a guarantee that every production scenario has been independently reviewed.
+## Current foundation
 
-## Verification snapshot
+The current codebase has been reported to include:
 
-According to the latest project report:
+- Composer package setup and PSR-4 autoloading.
+- HTTP request and response abstractions.
+- Routing and middleware pipeline.
+- Dependency injection with singleton/transient bindings and circular-dependency detection.
+- Configuration and environment loading.
+- PDO-oriented database components and a migration runner.
+- Validation, template rendering, session and security primitives.
+- A `nora` CLI with project scaffolding and a development server.
 
-- `composer test -- --display-warnings` — 61 tests and 190 assertions passed.
-- PHP syntax checks — 50 files passed.
-- `composer validate --strict` — passed.
-- `composer audit` — no known advisories reported by the audit at that time.
-- Generated application smoke test — the scaffolded app returned HTTP `200` with `Hello from Nora`.
-- One MySQL integration test was skipped because `NORA_TEST_DSN` was not configured.
+The maintainer has reported 61 tests and 190 assertions passing, with one MySQL integration test skipped because `NORA_TEST_DSN` was not configured. A generated application returned `HTTP 200` and `Hello from Nora` in a local smoke test. These checks are useful early signals, not a claim of production readiness.
 
-Hosted CI execution, real MySQL/MariaDB integration, production deployment, and live AI-provider integration remain unverified or planned. See [Roadmap](Roadmap) and [Development](Development).
+## Product principles
 
-## Explore the wiki
+1. **PHP-first:** PHP is the main language developers use for application and component logic.
+2. **Built-in reactivity:** Common UI interactions should not require custom JavaScript.
+3. **No manually managed islands:** The framework should coordinate the page's reactive runtime rather than require developers to wire islands one by one.
+4. **Server-authoritative security:** Authorization, validation, and protected mutations are enforced on the server.
+5. **Honest status:** Planned capabilities must never be described as implemented until working code and tests demonstrate them.
+6. **Open development:** The project aims to welcome Moroccan and international contributors under a clearly selected open-source license.
 
-- [Getting Started](Getting-Started) — local setup and first verification steps.
-- [Architecture](Architecture) — design principles and core components.
-- [Security](Security) — security model and verification boundaries.
-- [Development and Testing](Development) — quality checks and test workflow.
-- [AI Agent Integration](AI-Agent-Integration) — planned modular AI integration direction.
-- [Roadmap](Roadmap) — current state and next priorities.
-- [Contributing](Contributing) — how to help improve Nora.
+## Project identity
 
-## Project principles
+Nora is developed in Morocco by Morave Technologies. The project does not claim to be the first or only Moroccan framework unless that claim can be supported by an explicit and sufficiently broad comparison.
 
-1. **Independence:** develop Nora's own core and public APIs.
-2. **Clarity:** favor understandable components and explicit dependency boundaries.
-3. **Security:** treat security as an engineering process, supported by review and regression tests.
-4. **Verification:** distinguish implemented, tested, blocked, and planned work.
-5. **Pragmatism:** avoid unnecessary abstractions and complexity.
-6. **Community:** make the project understandable and approachable for contributors.
+## Contributing
 
-## Moroccan roots, global community
+Issues, documentation improvements, bug reports, and pull requests are welcome. Read [Contributing](Contributing) and check the current [Roadmap](Roadmap) before starting a substantial change.
 
-Nora is being developed in Morocco by Morave Technologies. The aim is to contribute a useful, credible project to the international PHP ecosystem, while making it easy for Moroccan developers to learn from, use, and contribute to open-source software.
-
-The project does not make an unverified claim to be the first Moroccan PHP framework. Its identity should be earned through the quality of the code, documentation, community, and long-term maintenance.
-
-## License and project maturity
-
-The project license has not yet been finalized. Until an approved license is added to the repository, do not assume that the code is available for unrestricted reuse. See the repository's `LICENSE` file and release notes for the current legal status.
-
-Nora should not be considered production-ready until the project has completed its database integration, deployment, security, compatibility, and operational verification work.
-
----
-
-**Nora Framework** · An open-source project by **Morave Technologies** · Built in Morocco, open to the world.
+**Important:** The repository maintainer must choose and publish an actual open-source license before describing the code as licensed open source. Until then, check the repository's `LICENSE` and package metadata for the current legal status.
