@@ -1,10 +1,13 @@
 **Nora Framework**
-
 - [[Home]]
 - [[Getting Started]]
+- [[Reactive UI]]
 - [[Architecture]]
 - [[Security]]
+- [[Testing]]
+- [[Roadmap]]
+- [[API Reference]]
+- [[Implementation Status]]
 - [[Development]]
 - [[AI Agent Integration]]
-- [[Roadmap]]
 - [[Contributing]]
