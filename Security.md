@@ -1,46 +1,43 @@
 # Security
 
-Security is a core engineering concern for Nora. The framework includes several security building blocks, but it has not yet been independently certified or comprehensively reviewed for production use.
+Security is a core architectural requirement. A reactive UI runtime increases the importance of explicit action boundaries because browser events may invoke server-side PHP.
 
-## Current reported security components
+## Security principles
 
-The latest implementation report lists:
+- Treat every browser request and payload as untrusted.
+- Authorize every protected server action on every request.
+- Validate action identifiers and arguments against explicit schemas.
+- Register allowed actions; never dispatch arbitrary PHP methods based on client input.
+- Enforce CSRF protections where applicable.
+- Escape untrusted output in the correct HTML context.
+- Use parameterized database queries.
+- Apply access checks to component data, nested components, and retrieved records.
+- Do not expose secrets, raw PHP errors, internal file paths, or unrestricted serialized objects.
+- Keep logs useful while redacting credentials, tokens, passwords, and sensitive request data.
 
-- Password hashing support.
-- Session management and session middleware.
-- Authentication interfaces and session authentication.
-- Authorization gates and authorization exceptions.
-- CSRF token management and CSRF middleware.
-- Validation components.
-- Centralized exception handling and structured logging components.
+## Reactive-action threat model
 
-These components must be evaluated in context. Their presence alone does not establish that an application is secure.
+The target runtime should explicitly defend against:
 
-## Application security practices
+- Forged or guessed action identifiers.
+- Cross-site request forgery.
+- Cross-site scripting.
+- Mass assignment and writable-state abuse.
+- Unauthorized reads and mutations.
+- Replayed or duplicated operations where those operations are not idempotent.
+- Stale component state and forged component identifiers.
+- Unsafe HTML insertion.
+- Overly large payloads and denial-of-service patterns.
+- Session confusion or cross-user component state leakage.
 
-When building an application with Nora:
+## Server-authoritative state
 
-- Keep secrets out of source control and public directories.
-- Use least-privilege database credentials.
-- Use parameterized SQL queries; validate identifiers separately.
-- Validate input and escape output at the correct context-specific boundary.
-- Enforce authorization for every protected operation and resource.
-- Use HTTPS in production and secure cookie settings appropriate to the deployment.
-- Apply CSRF protection to applicable browser-based state-changing requests.
-- Rate-limit sensitive endpoints such as authentication routes.
-- Validate file uploads and prevent path traversal.
-- Avoid executing untrusted input as PHP, shell commands, or SQL.
-- Avoid logging passwords, tokens, session identifiers, API keys, or sensitive request bodies.
-- Keep dependencies updated and review security advisories.
+Client-side state can be useful for presentation, but it is not proof of authorization or data integrity. Re-check permissions and business constraints on the server before a protected operation.
 
-## Reporting a vulnerability
+## Reporting vulnerabilities
 
-Until a dedicated security contact is published, do not post exploitable vulnerabilities or secret values in public issues. Contact the maintainers through the private security-reporting channel listed in the official repository, if available. If no private channel exists, ask the maintainers to establish one before disclosing sensitive details.
+Before public release, the maintainer should configure an appropriate private vulnerability reporting channel in GitHub and verify access and response procedures. Do not publish exploit details in a public issue before coordinating a responsible disclosure.
 
-Include affected version or commit, impact, reproduction steps, and a proposed mitigation where possible. Do not include real credentials or data belonging to other users.
+## Status
 
-## Verification status
-
-The project report states that the available automated tests passed and `composer audit` reported no known advisories at that time. This is not equivalent to a security audit. Real MySQL/MariaDB integration, hosted CI, production deployment, and broader production threat testing remain unverified or incomplete.
-
-Before production use, conduct a focused security review, test session and CSRF behavior in realistic scenarios, review authorization boundaries, and document supported configurations and limitations.
+Security classes and tests exist in the current foundation, according to the project implementation report. This document describes requirements for the future reactive action runtime as well. It is not a certification or guarantee that Nora has been independently security-audited.
